@@ -465,7 +465,7 @@
 
     /* ---------- Download ---------- */
     .download {
-      padding: clamp(48px, 10vw, 80px) 24px 0;
+      padding: clamp(48px, 10vw, 80px) 24px clamp(64px, 12vw, 96px);
       text-align: center;
     }
     .badges {
@@ -486,7 +486,7 @@
     /* ---------- Footer ---------- */
     .footer {
       text-align: center;
-      padding: 18px 20px 34px;
+      padding: 26px 20px 34px;
       font-size: 0.95rem;
       color: var(--ink-soft);
     }
@@ -495,23 +495,14 @@
     .footer .separator { margin: 0 8px; opacity: 0.6; }
 
     /* ---------- Socials ----------
-       Their own row under the store badges. Badges, icons and the footer
-       links are 24px apart; the footer's top padding is 6px less because
-       the text's line-height adds about that above the words. */
-    .social-links { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
-    .social-links a {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--hair-strong);
-      color: var(--navy);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .social-links a:hover { background: var(--navy); color: #fff; text-decoration: none; }
-    .social-links a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
-    .social-links svg { width: 19px; height: 19px; display: block; }
+       A quiet row of icons at the top of the footer, above the text links:
+       well clear of the store badges, which stay the page's one call to
+       action. */
+    .social-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 18px; }
+    .social-links a { display: block; color: var(--ink-faint); transition: color 0.2s ease; }
+    .social-links a:hover { color: var(--navy); }
+    .social-links a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 4px; border-radius: 4px; }
+    .social-links svg { width: 20px; height: 20px; display: block; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -688,6 +679,9 @@
         <img src="GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play">
       </a>
     </div>
+  </section>
+
+  <footer class="footer">
     <div class="social-links">
       <a href="https://www.instagram.com/fil.stillful/" aria-label="Instagram" onclick="trackSocialClick('instagram')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -705,9 +699,6 @@
         </svg>
       </a>
     </div>
-  </section>
-
-  <footer class="footer">
     <a href="/about">About</a>
     <span class="separator">&middot;</span>
     <a href="/terms">Terms</a>
